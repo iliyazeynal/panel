@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل مدیریت | داشبورد</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* متغیرها و استایل‌های پایه (بدون تغییر) */
+        :root {
+            --bg-primary: #0a0e17;
+            --bg-secondary: #111827;
+            --bg-card: #1a2332;
+            --bg-hover: #243044;
+            --accent: #06d6a0;
+            --accent-glow: rgba(6, 214, 160, 0.3);
+            --accent-secondary: #118ab2;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border: #2d3748;
+            --danger: #ef476f;
+            --warning: #ffd166;
+            --success: #06d6a0;
+            --sidebar-width: 280px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            position: fixed;
+            right: 0;
+            top: 0;
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: var(--bg-secondary);
+            border-left: 1px solid var(--border);
+            z-index: 1000;
+            transition: transform 0.3s ease;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            padding: 24px;
+            border-bottom: 1px solid var(--border);
+            background: linear-gradient(135deg, var(--bg-card), var(--bg-secondary));
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            box-shadow: 0 4px 20px var(--accent-glow);
+        }
+
+        .logo-text h2 { font-size: 18px; font-weight: 700; color: var(--text-primary); }
+        .logo-text span { font-size: 12px; color: var(--text-muted); }
+
+        .sidebar-nav { padding: 16px; }
+        .nav-section { margin-bottom: 24px; }
+        .nav-section-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            padding: 8px 16px;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.2s ease;
+            margin-bottom: 4px;
+            cursor: pointer;
+        }
+
+        .nav-item:hover { background: var(--bg-hover); color: var(--text-primary); }
+        .nav-item.active {
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            color: white;
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+
+        .nav-item i { width: 24px; text-align: center; font-size: 18px; }
+        .nav-item span { font-size: 14px; font-weight: 500; }
+        .nav-badge {
+            margin-right: auto;
+            background: var(--danger);
+            color: white;
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-right: var(--sidebar-width);
+            min-height: 100vh;
+            background: var(--bg-primary);
+        }
+
+        /* Top Header */
+        .top-header {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .search-box { position: relative; width: 400px; }
+        .search-box input {
+            width: 100%;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 20px 12px 48px;
+            color: var(--text-primary);
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .search-box input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+        .search-box i { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+
+        .header-actions { display: flex; align-items: center; gap: 16px; }
+
+        .header-btn {
+            width: 44px;
+            height: 44px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .header-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
+        .header-btn .badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            width: 20px;
+            height: 20px;
+            background: var(--danger);
+            border-radius: 50%;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 16px;
+            background: var(--bg-card);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .user-profile:hover { background: var(--bg-hover); }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+        }
+
+        .user-info h4 { font-size: 14px; font-weight: 600; }
+        .user-info span { font-size: 12px; color: var(--text-muted); }
+
+        /* Page Content */
+        .page-content { padding: 32px; }
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 32px;
+        }
+        .page-title h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+        .page-title p { color: var(--text-secondary); font-size: 14px; }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--accent-glow), transparent);
+            border-radius: 0 16px 0 100%;
+        }
+
+        .stat-card:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3); }
+
+        .stat-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+        .stat-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        .stat-icon.green { background: rgba(6, 214, 160, 0.15); color: var(--accent); }
+        .stat-icon.blue { background: rgba(17, 138, 178, 0.15); color: var(--accent-secondary); }
+        .stat-icon.red { background: rgba(239, 71, 111, 0.15); color: var(--danger); }
+        .stat-icon.yellow { background: rgba(255, 209, 102, 0.15); color: var(--warning); }
+
+        .stat-trend { display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 500; }
+        .stat-trend.up { color: var(--success); }
+        .stat-trend.down { color: var(--danger); }
+
+        .stat-value { font-size: 32px; font-weight: 800; margin-bottom: 4px; }
+        .stat-label { font-size: 14px; color: var(--text-secondary); }
+
+        /* Content Sections */
+        .content-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+
+        .content-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-title { font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+        .card-title i { color: var(--accent); }
+        .card-body { padding: 24px; }
+
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            border: none;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 4px 20px var(--accent-glow); }
+
+        .btn-secondary {
+            background: var(--bg-hover);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 500;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-secondary:hover { background: var(--border); }
+        .btn-sm { padding: 8px 16px; font-size: 13px; }
+
+        /* Ticket List */
+        .ticket-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            border-radius: 12px;
+            background: var(--bg-secondary);
+            margin-bottom: 12px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .ticket-item:hover { background: var(--bg-hover); }
+
+        .ticket-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent-secondary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+        }
+
+        .ticket-info { flex: 1; }
+        .ticket-info h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+        .ticket-info p { font-size: 13px; color: var(--text-secondary); }
+        .ticket-meta { text-align: left; }
+
+        .ticket-status {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .ticket-status.open { background: rgba(6, 214, 160, 0.15); color: var(--success); }
+        .ticket-status.pending { background: rgba(255, 209, 102, 0.15); color: var(--warning); }
+        .ticket-status.closed { background: rgba(100, 116, 139, 0.15); color: var(--text-muted); }
+        .ticket-time { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+        /* Block Builder Section */
+        .block-builder { display: none; }
+        .block-builder.active { display: block; }
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .block-item {
+            background: var(--bg-secondary);
+            border: 2px dashed var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            cursor: grab;
+            transition: all 0.3s ease;
+        }
+        .block-item:hover { border-color: var(--accent); background: var(--bg-hover); transform: scale(1.02); }
+        .block-item i { font-size: 32px; color: var(--accent); margin-bottom: 12px; }
+        .block-item h4 { font-size: 14px; font-weight: 600; }
+        .block-item p { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+        /* Builder Canvas */
+        .builder-canvas {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            min-height: 400px;
+            position: relative;
+        }
+        .canvas-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border);
+        }
+        .canvas-content { padding: 24px; min-height: 300px; }
+        .canvas-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 300px;
+            color: var(--text-muted);
+        }
+        .canvas-placeholder i { font-size: 64px; margin-bottom: 16px; opacity: 0.3; }
+
+        /* Added Blocks */
+        .added-block {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 16px;
+            position: relative;
+            transition: all 0.2s ease;
+        }
+        .added-block:hover { border-color: var(--accent); }
+
+        .added-block-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-hover);
+            border-radius: 12px 12px 0 0;
+        }
+
+        .added-block-title { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; }
+        .added-block-title i { color: var(--accent); }
+        .added-block-actions { display: flex; gap: 8px; }
+
+        .block-action-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .block-action-btn:hover { background: var(--accent); color: white; border-color: var(--accent); }
+        .block-action-btn.delete:hover { background: var(--danger); border-color: var(--danger); }
+
+        .added-block-content { padding: 20px; }
+        .added-block-content input,
+        .added-block-content textarea {
+            width: 100%;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 16px;
+            color: var(--text-primary);
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+        .added-block-content input:focus,
+        .added-block-content textarea:focus { outline: none; border-color: var(--accent); }
+        .added-block-content textarea { min-height: 100px; resize: vertical; }
+
+        /* Post Builder */
+        .post-form { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+        .post-main { display: flex; flex-direction: column; gap: 24px; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        .form-group label { font-size: 14px; font-weight: 600; color: var(--text-secondary); }
+
+        .form-control {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 18px;
+            color: var(--text-primary);
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+        .form-control:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+
+        .editor-toolbar {
+            display: flex;
+            gap: 4px;
+            padding: 12px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-bottom: none;
+            border-radius: 12px 12px 0 0;
+            flex-wrap: wrap;
+        }
+
+        .toolbar-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .toolbar-btn:hover { background: var(--accent); color: white; border-color: var(--accent); }
+
+        .editor-content {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 0 0 12px 12px;
+            min-height: 300px;
+            padding: 20px;
+            color: var(--text-primary);
+            line-height: 1.8;
+        }
+
+        .post-sidebar { display: flex; flex-direction: column; gap: 24px; }
+        .sidebar-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        .sidebar-card-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .sidebar-card-body { padding: 20px; }
+
+        .category-list { display: flex; flex-direction: column; gap: 8px; }
+        .category-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .category-item:hover { background: var(--bg-hover); }
+        .category-item input { accent-color: var(--accent); width: 18px; height: 18px; }
+        .category-item label { font-size: 13px; cursor: pointer; flex: 1; }
+
+        .featured-image {
+            border: 2px dashed var(--border);
+            border-radius: 12px;
+            padding: 32px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .featured-image:hover { border-color: var(--accent); background: var(--bg-hover); }
+        .featured-image i { font-size: 32px; color: var(--text-muted); margin-bottom: 12px; }
+        .featured-image p { font-size: 13px; color: var(--text-secondary); }
+
+        /* Pages */
+        .page-section { display: none; }
+        .page-section.active { display: block; }
+
+        /* Table */
+        .data-table { width: 100%; border-collapse: collapse; }
+        .data-table th {
+            text-align: right;
+            padding: 14px 16px;
+            font-size: 12px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border);
+            font-weight: 600;
+        }
+        .data-table td { padding: 16px; border-bottom: 1px solid var(--border); font-size: 14px; }
+        .data-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+        .table-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .table-status.published { background: rgba(6, 214, 160, 0.15); color: var(--success); }
+        .table-status.draft { background: rgba(255, 209, 102, 0.15); color: var(--warning); }
+        .table-status.spam { background: rgba(239, 71, 111, 0.15); color: var(--danger); }
+        .table-status.pending { background: rgba(17, 138, 178, 0.15); color: var(--accent-secondary); }
+
+        .table-actions { display: flex; gap: 8px; }
+
+        .table-action-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .table-action-btn:hover { background: var(--accent); color: white; border-color: var(--accent); }
+        .table-action-btn.delete:hover { background: var(--danger); border-color: var(--danger); }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-overlay.active { display: flex; }
+
+        .modal-content {
+            background: var(--bg-card);
+            border-radius: 20px;
+            width: 600px;
+            max-width: 90%;
+            border: 1px solid var(--border);
+            animation: modalIn 0.3s ease;
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.95) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+        }
+        .modal-header h3 { font-size: 18px; font-weight: 700; }
+
+        .modal-close {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .modal-close:hover { background: var(--danger); color: white; border-color: var(--danger); }
+
+        .modal-body { padding: 24px; }
+        .modal-footer {
+            padding: 16px 24px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        /* Chat Messages */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 8px;
+        }
+        .chat-message { display: flex; gap: 12px; animation: messageIn 0.3s ease; }
+
+        @keyframes messageIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chat-message.sent { flex-direction: row-reverse; }
+
+        .chat-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent-secondary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            color: white;
+            flex-shrink: 0;
+        }
+        .chat-message.sent .chat-avatar { background: linear-gradient(135deg, var(--accent), var(--accent-secondary)); }
+
+        .chat-bubble {
+            background: var(--bg-secondary);
+            padding: 12px 16px;
+            border-radius: 16px;
+            max-width: 70%;
+        }
+        .chat-message.sent .chat-bubble { background: linear-gradient(135deg, var(--accent), var(--accent-secondary)); }
+        .chat-bubble p { font-size: 14px; line-height: 1.6; }
+        .chat-time { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+        .chat-message.sent .chat-time { color: rgba(255, 255, 255, 0.7); }
+
+        .chat-input-area { display: flex; gap: 12px; margin-top: 16px; }
+        .chat-input-area input {
+            flex: 1;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 18px;
+            color: var(--text-primary);
+            font-size: 14px;
+        }
+        .chat-input-area input:focus { outline: none; border-color: var(--accent); }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-in { animation: fadeInUp 0.5s ease forwards; }
+        .delay-1 { animation-delay: 0.1s; opacity: 0; }
+        .delay-2 { animation-delay: 0.2s; opacity: 0; }
+        .delay-3 { animation-delay: 0.3s; opacity: 0; }
+        .delay-4 { animation-delay: 0.4s; opacity: 0; }
+
+        /* Media Grid (New Addition) */
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 16px;
+        }
+        .media-item {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            cursor: pointer;
+            transition: 0.2s;
+            position: relative;
+        }
+        .media-item:hover { border-color: var(--accent); transform: translateY(-3px); }
+        .media-thumb {
+            height: 120px;
+            width: 100%;
+            background: var(--bg-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            object-fit: cover;
+        }
+        .media-info { padding: 10px; }
+        .media-name { font-size: 12px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .media-size { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+        .media-actions {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            display: flex;
+            gap: 4px;
+            opacity: 0;
+            transition: 0.2s;
+        }
+        .media-item:hover .media-actions { opacity: 1; }
+
+        /* Settings Tabs (New Addition) */
+        .settings-nav {
+            display: flex;
+            gap: 8px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+        }
+        .settings-tab {
+            padding: 8px 16px;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 6px;
+            transition: 0.2s;
+        }
+        .settings-tab:hover { color: var(--text-primary); background: var(--bg-hover); }
+        .settings-tab.active { background: var(--accent); color: white; }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .content-grid { grid-template-columns: 1fr; }
+            .post-form { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 992px) {
+            .sidebar { transform: translateX(100%); }
+            .sidebar.open { transform: translateX(0); }
+            .main-content { margin-right: 0; }
+            .blocks-grid { grid-template-columns: repeat(2, 1fr); }
+            .mobile-toggle { display: flex !important; }
+        }
+
+        @media (max-width: 768px) {
+            .top-header { padding: 12px 16px; }
+            .search-box { display: none; }
+            .page-content { padding: 16px; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .blocks-grid { grid-template-columns: 1fr; }
+        }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-secondary); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        .mobile-toggle {
+            display: none;
+            width: 44px;
+            height: 44px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+
+    <!-- Sidebar (بدون تغییر) -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-cube"></i></div>
+                <div class="logo-text">
+                    <h2>پنل مدیریت</h2>
+                    <span>نسخه ۲.۰</span>
+                </div>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-section-title">اصلی</div>
+                <a class="nav-item active" data-page="dashboard"><i class="fas fa-th-large"></i><span>داشبورد</span></a>
+                <a class="nav-item" data-page="posts"><i class="fas fa-newspaper"></i><span>پست‌ها</span></a>
+                <a class="nav-item" data-page="pages"><i class="fas fa-file-alt"></i><span>صفحات</span></a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-section-title">ابزارها</div>
+                <a class="nav-item" data-page="blocks"><i class="fas fa-cubes"></i><span>ساخت بلاک</span></a>
+                <a class="nav-item" data-page="media"><i class="fas fa-images"></i><span>رسانه</span></a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-section-title">ارتباطات</div>
+                <a class="nav-item" data-page="tickets"><i class="fas fa-ticket-alt"></i><span>تیکت‌ها</span><span class="nav-badge">۵</span></a>
+                <a class="nav-item" data-page="comments"><i class="fas fa-comments"></i><span>نظرات</span></a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-section-title">سیستم</div>
+                <a class="nav-item" data-page="users"><i class="fas fa-users"></i><span>کاربران</span></a>
+                <a class="nav-item" data-page="settings"><i class="fas fa-cog"></i><span>تنظیمات</span></a>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Header (بدون تغییر) -->
+        <header class="top-header">
+            <div class="d-flex align-items-center gap-3">
+                <button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="جستجو در پنل...">
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="header-btn"><i class="fas fa-bell"></i><span class="badge">۳</span></button>
+                <button class="header-btn"><i class="fas fa-envelope"></i><span class="badge">۷</span></button>
+                <div class="user-profile">
+                    <div class="user-avatar">م.ر</div>
+                    <div class="user-info">
+                        <h4>محمد رضایی</h4>
+                        <span>مدیر کل</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Page (بدون تغییر) -->
+        <section class="page-section active" id="dashboard">
+            <div class="page-content">
+                <div class="page-header animate-in">
+                    <div class="page-title"><h1>داشبورد</h1><p>خوش آمدید! خلاصه وضعیت سایت را مشاهده کنید</p></div>
+                    <button class="btn-primary"><i class="fas fa-plus"></i> محتوای جدید</button>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card animate-in delay-1">
+                        <div class="stat-header">
+                            <div class="stat-icon green"><i class="fas fa-eye"></i></div>
+                            <div class="stat-trend up"><i class="fas fa-arrow-up"></i> ۱۲٪</div>
+                        </div>
+                        <div class="stat-value">۲۴,۸۵۶</div>
+                        <div class="stat-label">بازدید امروز</div>
+                    </div>
+                    <div class="stat-card animate-in delay-2">
+                        <div class="stat-header">
+                            <div class="stat-icon blue"><i class="fas fa-file-alt"></i></div>
+                            <div class="stat-trend up"><i class="fas fa-arrow-up"></i> ۸٪</div>
+                        </div>
+                        <div class="stat-value">۱,۲۴۸</div>
+                        <div class="stat-label">کل پست‌ها</div>
+                    </div>
+                    <div class="stat-card animate-in delay-3">
+                        <div class="stat-header">
+                            <div class="stat-icon red"><i class="fas fa-ticket-alt"></i></div>
+                            <div class="stat-trend down"><i class="fas fa-arrow-down"></i> ۳٪</div>
+                        </div>
+                        <div class="stat-value">۵۲</div>
+                        <div class="stat-label">تیکت باز</div>
+                    </div>
+                    <div class="stat-card animate-in delay-4">
+                        <div class="stat-header">
+                            <div class="stat-icon yellow"><i class="fas fa-users"></i></div>
+                            <div class="stat-trend up"><i class="fas fa-arrow-up"></i> ۲۴٪</div>
+                        </div>
+                        <div class="stat-value">۸,۵۶۲</div>
+                        <div class="stat-label">کاربران فعال</div>
+                    </div>
+                </div>
+                <div class="content-grid">
+                    <div class="content-card animate-in delay-2">
+                        <div class="card-header">
+                            <h3 class="card-title"><i class="fas fa-ticket-alt"></i> آخرین تیکت‌ها</h3>
+                            <button class="btn-secondary btn-sm" onclick="showPage('tickets')">مشاهده همه</button>
+                        </div>
+                        <div class="card-body">
+                            <div class="ticket-item" onclick="openTicketModal(1)">
+                                <div class="ticket-avatar">ع.م</div>
+                                <div class="ticket-info"><h4>مشکل در ورود به حساب</h4><p>علی محمدی - نمی‌توانم وارد حساب شوم...</p></div>
+                                <div class="ticket-meta"><span class="ticket-status open">باز</span><div class="ticket-time">۵ دقیقه پیش</div></div>
+                            </div>
+                            <div class="ticket-item" onclick="openTicketModal(2)">
+                                <div class="ticket-avatar">س.ر</div>
+                                <div class="ticket-info"><h4>درخواست ویژگی جدید</h4><p>سارا رحیمی - آیا امکان افزودن...</p></div>
+                                <div class="ticket-meta"><span class="ticket-status pending">در انتظار</span><div class="ticket-time">۲ ساعت پیش</div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="content-card animate-in delay-3">
+                        <div class="card-header"><h3 class="card-title"><i class="fas fa-chart-line"></i> آمار سریع</h3></div>
+                        <div class="card-body">
+                            <div style="display: flex; flex-direction: column; gap: 20px;">
+                                <div><div style="display: flex; justify-content: space-between; align-items: center;"><span style="color: var(--text-secondary);">نرخ تبدیل</span><span style="font-weight: 700; color: var(--accent);">۳.۲٪</span></div><div style="background: var(--bg-secondary); border-radius: 8px; height: 8px; overflow: hidden; margin-top:8px;"><div style="width: 32%; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-secondary));"></div></div></div>
+                                <div><div style="display: flex; justify-content: space-between; align-items: center;"><span style="color: var(--text-secondary);">میزان پرش</span><span style="font-weight: 700; color: var(--warning);">۴۵٪</span></div><div style="background: var(--bg-secondary); border-radius: 8px; height: 8px; overflow: hidden; margin-top:8px;"><div style="width: 45%; height: 100%; background: linear-gradient(90deg, var(--warning), #ff9f1c);"></div></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tickets Page (بدون تغییر) -->
+        <section class="page-section" id="tickets">
+            <div class="page-content">
+                <div class="page-header animate-in">
+                    <div class="page-title"><h1>مدیریت تیکت‌ها</h1><p>پاسخ به تیکت‌های کاربران</p></div>
+                </div>
+                <div class="content-card animate-in delay-1">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="fas fa-inbox"></i> صندوق ورودی</h3>
+                        <div style="display: flex; gap: 8px;"><button class="btn-secondary btn-sm"><i class="fas fa-filter"></i> فیلتر</button></div>
+                    </div>
+                    <div class="card-body" style="padding: 0;">
+                        <table class="data-table">
+                            <thead><tr><th>کاربر</th><th>موضوع</th><th>وضعیت</th><th>تاریخ</th><th>عملیات</th></tr></thead>
+                            <tbody>
+                                <tr>
+                                    <td><div style="display: flex; align-items: center; gap: 12px;"><div class="ticket-avatar" style="width: 36px; height: 36px; font-size: 12px;">ع.م</div><div><div style="font-weight: 600;">علی محمدی</div><div style="font-size: 12px; color: var(--text-muted);">ali@example.com</div></div></div></td>
+                                    <td>مشکل در ورود به حساب</td>
+                                    <td><span class="table-status published"><i class="fas fa-circle" style="font-size: 6px;"></i> باز</span></td>
+                                    <td>۱۴۰۳/۰۹/۱۵</td>
+                                    <td><div class="table-actions"><button class="table-action-btn" onclick="openTicketModal(1)"><i class="fas fa-reply"></i></button><button class="table-action-btn delete"><i class="fas fa-trash"></i></button></div></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blocks Page (بدون تغییر) -->
+        <section class="page-section" id="blocks">
+            <div class="page-content">
+                <div class="page-header animate-in">
+                    <div class="page-title"><h1>ساخت بلاک</h1><p>بلاک‌های سفارشی برای صفحات سایت</p></div>
+                    <button class="btn-primary" onclick="saveBlocks()"><i class="fas fa-save"></i> ذخیره تغییرات</button>
+                </div>
+                <div class="blocks-grid animate-in delay-1">
+                    <div class="block-item" draggable="true" data-block="hero"><i class="fas fa-heading"></i><h4>هیرو</h4><p>بنر اصلی صفحه</p></div>
+                    <div class="block-item" draggable="true" data-block="text"><i class="fas fa-align-right"></i><h4>متن</h4><p>بخش متنی ساده</p></div>
+                    <div class="block-item" draggable="true" data-block="image"><i class="fas fa-image"></i><h4>تصویر</h4><p>تصویر با کپشن</p></div>
+                    <div class="block-item" draggable="true" data-block="gallery"><i class="fas fa-images"></i><h4>گالری</h4><p>مجموعه تصاویر</p></div>
+                    <div class="block-item" draggable="true" data-block="video"><i class="fas fa-video"></i><h4>ویدیو</h4><p>پخش ویدیو</p></div>
+                    <div class="block-item" draggable="true" data-block="features"><i class="fas fa-th-large"></i><h4>ویژگی‌ها</h4><p>لیست امکانات</p></div>
+                    <div class="block-item" draggable="true" data-block="cta"><i class="fas fa-bullhorn"></i><h4>دعوت به اقدام</h4><p>CTA بنر</p></div>
+                    <div class="block-item" draggable="true" data-block="form"><i class="fas fa-wpforms"></i><h4>فرم</h4><p>فرم تماس</p></div>
+                </div>
+                <div class="builder-canvas animate-in delay-2" id="builderCanvas">
+                    <div class="canvas-header">
+                        <h4 style="font-weight: 600;"><i class="fas fa-edit" style="color: var(--accent); margin-left: 8px;"></i> صفحه اصلی</h4>
+                        <div style="display: flex; gap: 8px;">
+                            <button class="btn-secondary btn-sm" onclick="clearCanvas()"><i class="fas fa-trash"></i> پاک کردن</button>
+                            <button class="btn-secondary btn-sm"><i class="fas fa-eye"></i> پیش‌نمایش</button>
+                        </div>
+                    </div>
+                    <div class="canvas-content" id="canvasContent">
+                        <div class="canvas-placeholder" id="canvasPlaceholder"><i class="fas fa-layer-group"></i><p>بلاک‌ها را اینجا رها کنید</p></div>
+                        <div id="blocksContainer"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Posts Page (بدون تغییر) -->
+        <section class="page-section" id="posts">
+            <div class="page-content">
+                <div class="page-header animate-in">
+                    <div class="page-title"><h1>مدیریت پست‌ها</h1><p>ایجاد و ویرایش مقالات</p></div>
+                    <button class="btn-primary" onclick="showPage('new-post')"><i class="fas fa-plus"></i> پست جدید</button>
+                </div>
+                <div class="content-card animate-in delay-1">
+                    <div class="card-header"><h3 class="card-title"><i class="fas fa-newspaper"></i> لیست پست‌ها</h3></div>
+                    <div class="card-body" style="padding: 0;">
+                        <table class="data-table">
+                            <thead><tr><th>عنوان</th><th>دسته‌بندی</th><th>وضعیت</th><th>تاریخ</th><th>عملیات</th></tr></thead>
+                            <tbody>
+                                <tr>
+                                    <td><div style="font-weight: 600;">راهنمای جامع طراحی UI</div><div style="font-size: 12px; color: var(--text-muted);">توسط محمد رضایی</div></td>
+                                    <td>آموزش</td>
+                                    <td><span class="table-status published"><i class="fas fa-circle" style="font-size: 6px;"></i> منتشر شده</span></td>
+                                    <td>۱۴۰۳/۰۹/۱۵</td>
+                                    <td><div class="table-actions"><button class="table-action-btn"><i class="fas fa-edit"></i></button><button class="table-action-btn delete"><i class="fas fa-trash"></i></button></div></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Post Page (بدون تغییر) -->
+        <section class="page-section" id="new-post">
+            <div class="page-content">
+                <div class="page-header animate-in">
+                    <div class="page-title"><h1>ایجاد پست جدید</h1><p>نوشتن مقاله جدید</p></div>
+                    <div style="display: flex; gap: 12px;">
+                        <button class="btn-secondary" onclick="showPage('posts')"><i class="fas fa-arrow-right"></i> بازگشت</button>
+                        <button class="btn-primary"><i class="fas fa-paper-plane"></i> انتشار</button>
+                    </div>
+                </div>
+                <div class="post-form animate-in delay-1">
+                    <div class="post-main">
+                        <div class="form-group"><label>عنوان پست</label><input type="text" class="form-control" placeholder="عنوان مقاله را وارد کنید..."></div>
+                        <div class="form-group">
+                            <label>محتوا</label>
+                            <div class="editor-toolbar">
+                                <button class="toolbar-btn"><i class="fas fa-bold"></i></button>
+                                <button class="toolbar-btn"><i class="fas fa-italic"></i></button>
+                                <button class="toolbar-btn"><i class="fas fa-underline"></i></button>
+                                <div style="width: 1px; height: 24px; background: var(--border); margin: 0 8px;"></div>
+                                <button class="toolbar-btn"><i class="fas fa-align-right"></i></button>
+                                <button class="toolbar-btn"><i class="fas fa-list-ul"></i></button>
+                                <button class="toolbar-btn"><i class="fas fa-link"></i></button>
+                                <button class="toolbar-btn"><i class="fas fa-image"></i></button>
+                            </div>
+                            <div class="editor-content" contenteditable="true" id="postEditor">محتوای مقاله خود را اینجا بنویسید...</div>
+                        </div>
+                    </div>
+                    <div class="post-sidebar">
+                        <div class="sidebar-card">
+                            <div class="sidebar-card-header"><i class="fas fa-folder" style="color: var(--accent); margin-left: 8px;"></i> دسته‌بندی</div>
+                            <div class="sidebar-card-body">
+                                <div class="category-list">
+                                    <div class="category-item"><input type="checkbox" id="cat1" checked><label for="cat1">آموزش</label></div>
+                                    <div class="category-item"><input type="checkbox" id="cat2"><label for="cat2">تکنولوژی</label></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="sidebar-card">
+                            <div class="sidebar-card-header"><i class="fas fa-image" style="color: var(--accent); margin-left: 8px;"></i> تصویر شاخص</div>
+                            <div class="sidebar-card-body">
+                                <div class="featured-image"><i class="fas fa-cloud-upload-alt"></i><p>برای آپلود کلیک کنید</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== بخش های تکمیل شده ==================== -->
+
+        <!-- Pages Section (تکمیل شده) -->
+        <section class="page-section" id="pages">
+            <div class="page-content">
+                <div class="page-header animate-in">
+                    <div class="page-title"><h1>مدیریت صفحات</h1><p>ایجاد و ویرایش صفحات سایت</p></div>
+                    <button class="btn-primary"><i class="fas fa-plus"></i> صفحه جدید</button>
+                </div>
+                <div class="content-card animate-in delay-1">
+                    <div class="card-header"><h3 class="card-title"><i class="fas fa-file-alt"></i> لیست صفحات</h3></div>
+                    <div class="card-body" style="padding: 0;">
+                        <table class="data-table">
+                            <thead><tr><th>عنوان</th><th>نویسنده</th><th>وضعیت</th><th>تاریخ</th><th>عملیات</th></tr></thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>درباره ما</strong></td><td>محمد رضایی</td>
+                                    <td><span class="table-status published">منتشر شده</span></td><td>۱۴۰۳/۰۹/۱۰</td>
+                                    <td><div class="table-actions"><button class="table-action-btn"><i class="fas fa-edit"></i></button><button class="table-action-btn delete"><i class="fas fa-trash"></i></button></div></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>تماس با ما</strong></td><td>سارا احمدی</td>
+                                    <td><span class="table-status published">منتشر شده</span></td><td>۱۴۰۳/۰۹/۱۲</td>
+                                    <td><div class="table-actions"><button class="table-action-btn"><i class="fas fa-edit"></i></button><button class="table-action-btn delete"><i class="fas fa-trash"></i></button></div></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>قوانین و مقررات</strong></td><td>محمد رضایی</td>
+                                    <td><span class="table-status draft">پیش‌نویس</span></td><td>۱۴۰۳/۰۹/۱۴</td>
+                                    <td><div class="table-actions"><button class="table-action-btn"><i class="fas fa-edit"></i></button><button class="table-action-btn delete"><i class="fas fa-trash"></i></button></div></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Media Section (تکمیل شده) -->
+        <section class="page-section" id="media">
+            <div class="page-content">
+                <div class="page-header animate-in">
+                    <div class="page-title"><h1>رسانه</h1><p>مدیریت فایل‌های آپلود شده</p></div>
+                    <button class="btn-primary"><i class="fas fa-cloud-upload-alt"></i> آپلود فایل</button>
+                </div>
+                
+                <div class="content-card animate-in delay-1" style="margin-bottom: 20px;">
+                    <div style="padding: 16px; display: flex; gap: 10px; align-items: center; border-bottom: 1px solid var(--border);">
+                        <button class="btn-secondary btn-sm active">همه</button>
+                        <button class="btn-secondary btn-sm">تصاویر</button>
+                        <button class="btn-secondary btn-sm">ویدیوها</button>
+                        <button class="btn-secondary btn-sm">اسناد</button>
+                        <div style="flex-grow: 1;"></div>
+                        <input type="text" class="form-control" placeholder="جستجو..." style="width: 200px; padding: 8px 12px;">
+                    </div>
+                    <div class="card-body">
+                        <div class="media-grid">
+                            <div class="media-item">
+                                <div class="media-actions">
+                                    <button class="table-action-btn" style="background: rgba(0,0,0,0.7); color: white;"><i class="fas fa-eye"></i></button>
+                                    <button class="table-action-btn delete" style="background: rgba(0,0,0,0.7); color: white;"><i class="fas fa-trash"></i></button>
+                                </div>
+                                <img src="https://picsum.photos/seed/admin1/300/200" class="media-thumb" alt="Image">
+                                <div class="media-info"><div class="media-name">hero-image.jpg</div><div class="media-size">۲.۵ مگابایت</div></div>
+                            </div>
+                            <div class="media-item">
+                                <div class="media-actions">
+                                    <button class="table-action-btn" style="background: rgba(0,0,0,0.7); color: white;"><i class="fas fa-eye"></i></button>
+                                    <button class="table-action-btn delete" style="background: rgba(0,0,0,0.7); color: white;"><i class="fas fa-trash"></i></button>
+                                </div>
+                                <img src="https://picsum.photos/seed/admin2/300/200" class="media-thumb" alt="Image">
+                                <div class="media-info"><div class="media-name">blog-cover.png</div><div class="media-size">۱.۲ مگابایت</div></div>
+                            </div>
+                            <div class="media-item">
+                                <div class="media-actions">
+                                    <button class="table-action-btn" style="background: rgba(0,0,0,0.7); color: white;"><i class="fas fa-eye"></i></button>
+                                    <button class="table-action-btn delete" style="background: rgba(0,0,0,0.7); color: white;"><i class="fas fa-trash"></i></button>
+                                </div>
+                                <div class="media-thumb" style="color: var(--danger);"><i class="fas fa-file-pdf" style="font-size: 32px;"></i></div>
+                                <div class="media-info"><div class="media-name">project-doc.pdf</div><div class="media-size">۴.۸ مگابایت</div></div>
+                            </div>
+                            <div class="media-item">
+                                <div class="media-actions">
+                                    <button class="table-action-btn" style="background: rgba(0,0,0,0.7); color: white;"><i class="fas fa-eye"></i></button>
+                                    <button class="table-action-btn delete" style="background: rgba(0,0,0,0.7); color: white;"><i class="fas fa-trash"></i></button>
+                                </div>
+                                <img src="https://picsum.photos/seed/admin3/300/200" class="media-thumb" alt="Image">
+                                <div class="media-info"><div class="media-name">team-photo.jpg</div><div class="media-size">۸۰۰ کیلوبایت</div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comments Section (تکمیل شده) -->
+        <section class="page-section" id="comments">
+            <div class="page-content">
+                <div class="page-header animate-in">
+                    <div class="page-title"><h1>نظرات</h1><p>مدیریت نظرات کاربران</p></div>
+                </div>
+                <div class="content-card animate-in delay-1">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="fas fa-comments"></i> لیست نظرات</h3>
+                        <div style="display: flex; gap: 8px;">
+                            <button class="btn-secondary btn-sm active">همه</button>
+                            <button class="btn-secondary btn-sm">در انتظار</button>
+                            <button class="btn-secondary btn-sm">تایید شده</button>
+                        </div>
+                    </div>
+                    <div class="card-body" style="padding: 0;">
+                        <table class="data-table">
+                            <thead><tr><th>نویسنده</th><th>نظر</th><th>در پاسخ به</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div style="display: flex; align-items: center; gap: 10px;">
+                                            <div class="ticket-avatar" style="width: 32px; height: 32px; font-size: 11px;">ع.م</div>
+                                            <div><div style="font-weight: 600;">علی محمدی</div><div style="font-size: 11px; color: var(--text-muted);">ali@mail.com</div></div>
+                                        </div>
+                                    </td>
+                                    <td style="max-width: 300px;">سلام، مطلب بسیار خوبی بود. ممنون از اشتراک‌گذاری...</td>
+                                    <td>راهنمای طراحی UI</td>
+                                    <td><span class="table-status pending">در انتظار تایید</span></td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button class="table-action-btn" style="color: var(--success); border-color: var(--success);"><i class="fas fa-check"></i></button>
+                                            <button class="table-action-btn delete"><i class="fas fa-trash"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div style="display: flex; align-items: center; gap: 10px;">
+                                            <div class="ticket-avatar" style="width: 32px; height: 32px; font-size: 11px;">س.ر</div>
+                                            <div><div style="font-weight: 600;">سارا رحیمی</div><div style="font-size: 11px; color: var(--text-muted);">sara@mail.com</div></div>
+                                        </div>
+                                    </td>
+                                    <td style="max-width: 300px;">عالی بود.</td>
+                                    <td>معرفی سایت</td>
+                                    <td><span class="table-status published">تایید شده</span></td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button class="table-action-btn delete"><i class="fas fa-trash"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Users Section (تکمیل شده) -->
+        <section class="page-section" id="users">
+            <div class="page-content">
+                <div class="page-header animate-in">
+                    <div class="page-title"><h1>کاربران</h1><p>مدیریت کاربران سیستم</p></div>
+                    <button class="btn-primary" onclick="openModal('userModal')"><i class="fas fa-user-plus"></i> کاربر جدید</button>
+                </div>
+                <div class="content-card animate-in delay-1">
+                    <div class="card-header"><h3 class="card-title"><i class="fas fa-users"></i> لیست کاربران</h3></div>
+                    <div class="card-body" style="padding: 0;">
+                        <table class="data-table">
+                            <thead><tr><th>کاربر</th><th>ایمیل</th><th>نقش</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div style="display: flex; align-items: center; gap: 12px;">
+                                            <div class="ticket-avatar" style="background: linear-gradient(135deg, var(--accent), var(--accent-secondary));">م.ر</div>
+                                            <div><strong>محمد رضایی</strong></div>
+                                        </div>
+                                    </td>
+                                    <td>admin@site.com</td>
+                                    <td>مدیر کل</td>
+                                    <td><span class="table-status published">فعال</span></td>
+                                    <td><div class="table-actions"><button class="table-action-btn"><i class="fas fa-edit"></i></button><button class="table-action-btn delete"><i class="fas fa-trash"></i></button></div></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div style="display: flex; align-items: center; gap: 12px;">
+                                            <div class="ticket-avatar" style="background: var(--bg-hover); color: var(--text-primary);">س.ا</div>
+                                            <div><strong>سارا احمدی</strong></div>
+                                        </div>
+                                    </td>
+                                    <td>sara@site.com</td>
+                                    <td>نویسنده</td>
+                                    <td><span class="table-status published">فعال</span></td>
+                                    <td><div class="table-actions"><button class="table-action-btn"><i class="fas fa-edit"></i></button><button class="table-action-btn delete"><i class="fas fa-trash"></i></button></div></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings Section (تکمیل شده) -->
+        <section class="page-section" id="settings">
+            <div class="page-content">
+                <div class="page-header animate-in">
+                    <div class="page-title"><h1>تنظیمات</h1><p>پیکربندی سیستم</p></div>
+                </div>
+                <div class="content-card animate-in delay-1">
+                    <div class="card-body">
+                        <div class="settings-nav">
+                            <button class="settings-tab active" onclick="switchSettingsTab(this, 'general')">عمومی</button>
+                            <button class="settings-tab" onclick="switchSettingsTab(this, 'reading')">مطالعه</button>
+                            <button class="settings-tab" onclick="switchSettingsTab(this, 'perm')">پیوند یکتا</button>
+                        </div>
+
+                        <div id="settings-general" class="settings-content">
+                            <div class="form-group">
+                                <label class="form-label">عنوان سایت</label>
+                                <input type="text" class="form-control" value="نام سایت شما">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">شعار سایت</label>
+                                <input type="text" class="form-control" value="یک سایت دیگر با وردپرس فارسی">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">آدرس سایت (URL)</label>
+                                <input type="url" class="form-control" value="https://example.com">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">ایمیل مدیریت</label>
+                                <input type="email" class="form-control" value="admin@example.com">
+                            </div>
+                            <button class="btn-primary"><i class="fas fa-save"></i> ذخیره تغییرات</button>
+                        </div>
+
+                        <div id="settings-reading" class="settings-content" style="display: none;">
+                            <div class="form-group">
+                                <label class="form-label">تعداد پست در هر صفحه</label>
+                                <input type="number" class="form-control" value="10" style="width: 100px;">
+                            </div>
+                             <div class="form-group">
+                                <label class="form-label">نمایش صفحه اصلی</label>
+                                <div style="background: var(--bg-secondary); padding: 16px; border-radius: 8px; margin-top: 8px;">
+                                    <label style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; cursor: pointer;">
+                                        <input type="radio" name="front_page" checked style="accent-color: var(--accent);"> نمایش آخرین نوشته‌ها
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                                        <input type="radio" name="front_page" style="accent-color: var(--accent);"> نمایش یک صفحه ثابت
+                                    </label>
+                                </div>
+                            </div>
+                            <button class="btn-primary"><i class="fas fa-save"></i> ذخیره تغییرات</button>
+                        </div>
+
+                        <div id="settings-perm" class="settings-content" style="display: none;">
+                             <div class="form-group">
+                                <label class="form-label">ساختار پیوند یکتا</label>
+                                <div style="background: var(--bg-secondary); padding: 16px; border-radius: 8px; margin-top: 8px;">
+                                    <label style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; cursor: pointer;">
+                                        <input type="radio" name="permalink" checked style="accent-color: var(--accent);"> روز و نام
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; cursor: pointer;">
+                                        <input type="radio" name="permalink" style="accent-color: var(--accent);"> نام نوشته
+                                    </label>
+                                </div>
+                            </div>
+                            <button class="btn-primary"><i class="fas fa-save"></i> ذخیره تغییرات</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modals -->
+    
+    <!-- Ticket Modal -->
+    <div class="modal-overlay" id="ticketModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>پاسخ به تیکت</h3>
+                <button class="modal-close" onclick="closeTicketModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="chat-container" id="chatContainer">
+                    <div class="chat-message">
+                        <div class="chat-avatar">ع.م</div>
+                        <div class="chat-bubble"><p>سلام، من نمی‌توانم وارد حساب کاربری خود شوم.</p><div class="chat-time">۱۰:۳۰</div></div>
+                    </div>
+                    <div class="chat-message sent">
+                        <div class="chat-avatar">م.ر</div>
+                        <div class="chat-bubble"><p>سلام، لطفاً ایمیل خود را بررسی کنید.</p><div class="chat-time">۱۰:۴۵</div></div>
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" placeholder="پیام خود را بنویسید..." id="chatInput">
+                    <button class="btn-primary" onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeTicketModal()">بستن</button>
+                <button class="btn-primary"><i class="fas fa-check"></i> بستن تیکت</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Modal (New) -->
+    <div class="modal-overlay" id="userModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>افزودن کاربر جدید</h3>
+                <button class="modal-close" onclick="closeModal('userModal')"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">نام کاربری</label>
+                    <input type="text" class="form-control" placeholder="مثال: user123">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">ایمیل</label>
+                    <input type="email" class="form-control" placeholder="email@example.com">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">نقش</label>
+                    <select class="form-control">
+                        <option>مشترک</option>
+                        <option>نویسنده</option>
+                        <option>مدیر کل</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">رمز عبور</label>
+                    <input type="password" class="form-control" placeholder="حداقل ۸ کاراکتر">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal('userModal')">انصراف</button>
+                <button class="btn-primary"><i class="fas fa-user-plus"></i> افزودن کاربر</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Data & Initial Setup
+        const blocksData = {
+            hero: { title: 'هیرو', icon: 'fa-heading', fields: ['عنوان', 'توضیحات', 'لینک دکمه'] },
+            text: { title: 'متن', icon: 'fa-align-right', fields: ['متن'] },
+            image: { title: 'تصویر', icon: 'fa-image', fields: ['آدرس تصویر', 'متن جایگزین', 'کپشن'] },
+            gallery: { title: 'گالری', icon: 'fa-images', fields: ['تعداد تصاویر'] },
+            video: { title: 'ویدیو', icon: 'fa-video', fields: ['آدرس ویدیو', 'توضیحات'] },
+            features: { title: 'ویژگی‌ها', icon: 'fa-th-large', fields: ['عنوان', 'تعداد آیتم‌ها'] },
+            cta: { title: 'دعوت به اقدام', icon: 'fa-bullhorn', fields: ['عنوان', 'متن دکمه', 'لینک'] },
+            form: { title: 'فرم', icon: 'fa-wpforms', fields: ['عنوان فرم', 'فیلدها'] }
+        };
+
+        let blockCounter = 0;
+        let addedBlocks = [];
+
+        // Initialize
+        function initParticles() {
+            const container = document.getElementById('particles');
+            if (!container) return;
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // Navigation
+        function showPage(pageId) {
+            $('.page-section').removeClass('active');
+            $('#' + pageId).addClass('active');
+            $('.nav-item').removeClass('active');
+            $(`.nav-item[data-page="${pageId}"]`).addClass('active');
+        }
+
+        $(document).ready(function() {
+            initParticles();
+            $('.nav-item').on('click', function() {
+                const page = $(this).data('page');
+                if (page) showPage(page);
+            });
+            $('#mobileToggle').on('click', function() { $('#sidebar').toggleClass('open'); });
+        });
+
+        // Block Builder Functions
+        function addBlock(blockType) {
+            const block = blocksData[blockType];
+            if (!block) return;
+            blockCounter++;
+            const blockId = 'block-' + blockCounter;
+            addedBlocks.push({ id: blockId, type: blockType });
+
+            let fieldsHtml = block.fields.map((field, index) => {
+                if (field === 'متن') return `<textarea placeholder="${field}..." id="${blockId}-field-${index}"></textarea>`;
+                return `<input type="text" placeholder="${field}..." id="${blockId}-field-${index}">`;
+            }).join('');
+
+            const html = `
+                <div class="added-block" id="${blockId}">
+                    <div class="added-block-header">
+                        <div class="added-block-title"><i class="fas ${block.icon}"></i> ${block.title}</div>
+                        <div class="added-block-actions">
+                            <button class="block-action-btn" onclick="moveBlockUp('${blockId}')"><i class="fas fa-arrow-up"></i></button>
+                            <button class="block-action-btn" onclick="moveBlockDown('${blockId}')"><i class="fas fa-arrow-down"></i></button>
+                            <button class="block-action-btn delete" onclick="removeBlock('${blockId}')"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                    <div class="added-block-content">${fieldsHtml}</div>
+                </div>
+            `;
+
+            $('#canvasPlaceholder').hide();
+            $('#blocksContainer').append(html);
+            $('#' + blockId).hide().slideDown(300);
+        }
+
+        function removeBlock(blockId) {
+            $('#' + blockId).slideUp(300, function() {
+                $(this).remove();
+                addedBlocks = addedBlocks.filter(b => b.id !== blockId);
+                if (addedBlocks.length === 0) $('#canvasPlaceholder').show();
+            });
+        }
+
+        function moveBlockUp(blockId) {
+            const block = $('#' + blockId);
+            const prev = block.prev('.added-block');
+            if (prev.length) block.insertBefore(prev);
+        }
+
+        function moveBlockDown(blockId) {
+            const block = $('#' + blockId);
+            const next = block.next('.added-block');
+            if (next.length) block.insertAfter(next);
+        }
+
+        function clearCanvas() {
+            if (confirm('آیا مطمئن هستید؟')) {
+                $('#blocksContainer').empty();
+                addedBlocks = [];
+                $('#canvasPlaceholder').show();
+            }
+        }
+
+        function saveBlocks() {
+            alert('تغییرات با موفقیت ذخیره شد!');
+        }
+
+        // Drag & Drop
+        $(document).ready(function() {
+            $('.block-item').on('dragstart', function(e) {
+                e.originalEvent.dataTransfer.setData('blockType', $(this).data('block'));
+            });
+            $('#builderCanvas').on('dragover', function(e) { e.preventDefault(); });
+            $('#builderCanvas').on('drop', function(e) {
+                e.preventDefault();
+                const blockType = e.originalEvent.dataTransfer.getData('blockType');
+                if (blockType) addBlock(blockType);
+            });
+            $('.block-item').on('click', function() { addBlock($(this).data('block')); });
+        });
+
+        // Modals
+        function openTicketModal(ticketId) { $('#ticketModal').addClass('active'); }
+        function closeTicketModal() { $('#ticketModal').removeClass('active'); }
+        function openModal(id) { $('#' + id).addClass('active'); }
+        function closeModal(id) { $('#' + id).removeClass('active'); }
+
+        $(document).on('click', '.modal-overlay', function(e) {
+            if (e.target === this) $(this).removeClass('active');
+        });
+
+        // Chat
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+            const now = new Date();
+            const time = now.getHours() + ':' + String(now.getMinutes()).padStart(2, '0');
+            const html = `
+                <div class="chat-message sent">
+                    <div class="chat-avatar">م.ر</div>
+                    <div class="chat-bubble"><p>${message}</p><div class="chat-time">${time}</div></div>
+                </div>
+            `;
+            $('#chatContainer').append(html);
+            input.value = '';
+            const container = document.getElementById('chatContainer');
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // Settings Tabs
+        function switchSettingsTab(el, tabName) {
+            $('.settings-tab').removeClass('active');
+            $(el).addClass('active');
+            $('.settings-content').hide();
+            $('#settings-' + tabName).fadeIn(300);
+        }
+
+        // Keyboard
+        $(document).on('keydown', function(e) {
+            if (e.key === 'Escape') $('.modal-overlay').removeClass('active');
+            if (e.key === 'Enter' && document.activeElement.id === 'chatInput') sendMessage();
+        });
+    </script>
+</body>
+</html>
